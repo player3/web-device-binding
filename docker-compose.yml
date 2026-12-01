@@ -1,0 +1,18 @@
+services:
+  demo:
+    build: .
+    init: true
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      FP_ALLOW: ${FP_ALLOW:-85}
+      FP_DENY: ${FP_DENY:-65}
+      FP_COVERAGE: ${FP_COVERAGE:-70}
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-3000}:3000"
+    volumes:
+      - demo-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+volumes:
+  demo-data:
